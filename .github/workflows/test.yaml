@@ -1,0 +1,24 @@
+---
+name: my test workflow1
+run-name: test workflow ${{ inputs.name || 'devi' }}
+on:
+  push:
+    branches: 
+      - test 
+  workflow_dispatch:
+    inputs:
+      name:
+        description: this is a name input
+        type: string
+        required: false
+        default: joe
+
+jobs:
+  test:
+    name: My Test Job
+    runs-on: ubuntu-latest
+    steps:
+      - name: Test Step
+        shell: pwsh
+        run: |
+          echo "Hello world ${{ inputs.name || 'devi' }}"

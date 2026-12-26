@@ -30,6 +30,7 @@ jobs:
         id: cond1
         shell: bash
         run: |
+          ./count_number.sh
           echo "Hello world ${{ inputs.name || 'devi' }}"
           echo "result=True" >> $GITHUB_OUTPUT
       - name: Test step2

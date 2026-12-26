@@ -26,11 +26,12 @@ jobs:
     outputs:
       myresult: ${{ steps.cond1.outputs.result }}
     steps:
+      - uses: actions/checkout@v7
       - name: Test Step1
         id: cond1
         shell: bash
         run: |
-          ./count_number.sh
+          bash ./count_number.sh
           echo "Hello world ${{ inputs.name || 'devi' }}"
           echo "result=True" >> $GITHUB_OUTPUT
       - name: Test step2
@@ -42,3 +43,7 @@ jobs:
     needs: test
     steps:
       - run: echo "${{ needs.test.outputs.myresult }}"
+  test2:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "Hello GitHub ${{ inputs.name || 'devi' }}"

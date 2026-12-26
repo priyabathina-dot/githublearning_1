@@ -23,7 +23,12 @@ jobs:
     name: My Test Job
     runs-on: ubuntu-latest
     steps:
-      - name: Test Step
-        shell: pwsh
+      - name: Test Step1
+        id: cond1
+        shell: bash
         run: |
           echo "Hello world ${{ inputs.name || 'devi' }}"
+          echo "result=True" >> $GITHUB_OUTPUT
+      - name: Test step2
+        run: |
+          echo "${{ steps.cond1.outputs.result }}"

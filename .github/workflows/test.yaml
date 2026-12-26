@@ -8,6 +8,7 @@ on:
       - main
     paths:
       - README.md
+      - .github/workflows/test.yaml
   pull_request: {}
 
   workflow_dispatch:
@@ -22,6 +23,8 @@ jobs:
   test:
     name: My Test Job
     runs-on: ubuntu-latest
+    outputs:
+      myresult: ${{ steps.cond1.outputs.result }}
     steps:
       - name: Test Step1
         id: cond1
@@ -32,3 +35,9 @@ jobs:
       - name: Test step2
         run: |
           echo "${{ steps.cond1.outputs.result }}"
+  test1:
+    name: my test Job2
+    runs-on: ubuntu-slim
+    needs: test
+    steps:
+      - run: echo "${{ needs.test.outputs.myresult }}"

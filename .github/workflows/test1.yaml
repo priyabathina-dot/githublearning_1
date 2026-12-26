@@ -1,0 +1,8 @@
+---
+name: workflow2
+on:
+    push:
+
+jobs:
+    workflow-call:   
+        uses: ./.github/workflows/test.yaml

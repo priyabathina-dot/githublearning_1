@@ -18,6 +18,13 @@ on:
         type: string
         required: false
         default: joe
+  workflow_call:
+    inputs:
+      name:
+        description: this is a name input
+        type: string
+        required: false
+        default: joe
 
 jobs:
   test:
@@ -38,7 +45,7 @@ jobs:
         run: |
           echo "${{ steps.cond1.outputs.result }}"
   test1:
-    name: my test Job2
+    name: my test Job1
     runs-on: ubuntu-slim
     needs: test
     steps:

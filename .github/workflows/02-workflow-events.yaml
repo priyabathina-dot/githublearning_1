@@ -1,0 +1,13 @@
+---
+name: 02 - Workflow Events
+
+on:
+  push:
+
+jobs:
+  test:
+    name: job name is ECHO
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          echo "Show the trigger"
